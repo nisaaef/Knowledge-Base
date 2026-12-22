@@ -26,7 +26,7 @@ class DashboardController extends Controller
     }
 
     public function writer()
-    {
+    { 
         $userId = auth()->id();
 
         return view('dashboard.writer', [
