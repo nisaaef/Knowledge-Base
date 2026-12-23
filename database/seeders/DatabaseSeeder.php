@@ -15,12 +15,12 @@ class DatabaseSeeder extends Seeder
         // Ganti kata sandi kedua akun ini setelah login pertama.
         $admin = User::firstOrCreate(
             ['email' => 'admin@example.com'],
-            ['name' => 'Administrator', 'password' => 'password', 'role' => User::ROLE_ADMIN, 'is_active' => true]
+            ['name' => 'Administrator', 'password' => env('SEED_PASSWORD', Str::random(12)), 'role' => User::ROLE_ADMIN, 'is_active' => true]
         );
 
         $writer = User::firstOrCreate(
             ['email' => 'penulis@example.com'],
-            ['name' => 'Penulis Contoh', 'password' => 'password', 'role' => User::ROLE_WRITER, 'is_active' => true]
+            ['name' => 'Penulis Contoh', 'password' => env('SEED_PASSWORD', Str::random(12)), 'role' => User::ROLE_WRITER, 'is_active' => true]
         );
 
         $categories = collect([
